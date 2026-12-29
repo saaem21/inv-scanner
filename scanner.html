@@ -1,130 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Item Label Scanner</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-  }
-  h1 {
-    font-size: 16px;
-    margin: 0 0 12px;
-    text-align: center;
-  }
-  #video {
-    width: 100%;
-    max-width: 360px;
-    border-radius: 12px;
-    background: #000;
-  }
-  #status {
-    font-size: 13px;
-    color: #94a3b8;
-    margin: 10px 0;
-    text-align: center;
-    min-height: 18px;
-  }
-  .manual {
-    width: 100%;
-    max-width: 360px;
-    margin-top: 18px;
-    border-top: 1px solid #334155;
-    padding-top: 14px;
-  }
-  .manual label {
-    font-size: 12px;
-    color: #94a3b8;
-    display: block;
-    margin-bottom: 6px;
-  }
-  .manual-row {
-    display: flex;
-    gap: 8px;
-  }
-  input[type="text"] {
-    flex: 1;
-    background: #1e293b;
-    border: 1px solid #334155;
-    color: #e2e8f0;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 14px;
-  }
-  button {
-    background: #2563eb;
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  button:active { opacity: 0.85; }
-  #closeNote {
-    font-size: 12px;
-    color: #64748b;
-    margin-top: 16px;
-    text-align: center;
-  }
-  #noOpenerWarning {
-    display: none;
-    background: #7c2d12;
-    color: #fed7aa;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12px;
-    margin-bottom: 12px;
-    max-width: 360px;
-    text-align: center;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>Item Label Scanner — Power Car Depot</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f1720;
+      color: #e6edf3;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .scanner-card {
+      width: 100%;
+      max-width: 390px;
+      background: #16202a;
+      border: 1px solid #2b3a4a;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+    }
+    .scanner-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .scanner-head svg {
+      width: 20px;
+      height: 20px;
+      stroke: #2dd4bf;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    h1 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    #noOpenerWarning {
+      display: none;
+      background: rgba(194, 65, 12, 0.18);
+      border: 1px solid rgba(251, 146, 60, 0.4);
+      color: #fed7aa;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid #2b3a4a;
+    }
+    #video {
+      width: 100%;
+      display: block;
+    }
+    #status {
+      font-size: 13px;
+      color: #8ea1b5;
+      margin: 12px 0 0;
+      text-align: center;
+      min-height: 18px;
+    }
+    .manual {
+      margin-top: 18px;
+      border-top: 1px solid #2b3a4a;
+      padding-top: 14px;
+    }
+    .manual label {
+      font-size: 12.5px;
+      color: #8ea1b5;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .manual-row { display: flex; gap: 8px; }
+    input[type="text"] {
+      flex: 1;
+      background: #1b2836;
+      border: 1px solid #2b3a4a;
+      color: #e6edf3;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    button {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #115e59; }
+    button:active { opacity: 0.9; }
+    #closeNote {
+      font-size: 12.5px;
+      color: #2dd4bf;
+      margin-top: 14px;
+      text-align: center;
+      min-height: 18px;
+    }
+  </style>
 </head>
 <body>
-  <h1>📷 Scan Item Label</h1>
-  <div id="noOpenerWarning">
-    This page was opened directly — scanning here won't send results anywhere.
-    Open it via the "Scan Item" button in the inventory app instead.
-  </div>
-  <video id="video" playsinline muted></video>
-  <div id="status">Starting camera…</div>
-
-  <div class="manual">
-    <label>Camera not working? Paste the scanned text, or type the Item Key:</label>
-    <div class="manual-row">
-      <input id="manualInput" type="text" placeholder="e.g. N_045 or a pasted label">
-      <button id="manualBtn">Use</button>
+  <div class="scanner-card">
+    <div class="scanner-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      <h1>Scan Item Label</h1>
     </div>
+
+    <div id="noOpenerWarning" role="alert">
+      This page was opened directly — scanning here won't send results anywhere.
+      Open it using the "Scan Item" button inside the inventory app instead.
+    </div>
+
+    <div class="video-wrap">
+      <video id="video" playsinline muted></video>
+    </div>
+    <div id="status" role="status" aria-live="polite">Starting camera…</div>
+
+    <div class="manual">
+      <label for="manualInput">Camera not working? Paste the scanned text or enter the Item Key:</label>
+      <div class="manual-row">
+        <input id="manualInput" type="text" placeholder="e.g. N_045 or pasted label" autocomplete="off">
+        <button id="manualBtn" type="button">Use</button>
+      </div>
+    </div>
+
+    <div id="closeNote" role="status" aria-live="polite"></div>
   </div>
 
-  <div id="closeNote"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <!-- Add SHA-384 integrity hash verified for your deployment -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
   <script>
     const hasOpener = !!(window.opener && !window.opener.closed);
     if (!hasOpener) {
       document.getElementById('noOpenerWarning').style.display = 'block';
     }
 
+    // Use referrer origin when available instead of blindly trusting '*'
+    function getTargetOrigin() {
+      try {
+        if (document.referrer) return new URL(document.referrer).origin;
+      } catch (_) {}
+      return '*';
+    }
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const video = document.getElementById('video');
+    const statusEl = document.getElementById('status');
+    const closeNoteEl = document.getElementById('closeNote');
+
+    let stream = null;
+    let rafId = null;
+
+    function stopCamera() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+    }
+
     function sendResult(text) {
+      if (!text) return;
       if (hasOpener) {
-        window.opener.postMessage({ source: 'inv-qr-scanner', text: text }, '*');
-        document.getElementById('closeNote').textContent = 'Sent — you can close this tab.';
+        window.opener.postMessage({ source: 'inv-qr-scanner', text: String(text) }, getTargetOrigin());
+        closeNoteEl.textContent = 'Sent — you can close this tab.';
         stopCamera();
         setTimeout(() => window.close(), 600);
       } else {
-        document.getElementById('closeNote').textContent =
-          'No inventory app window found to send this to.';
+        closeNoteEl.textContent = 'No inventory app window found to send this to.';
       }
     }
 
@@ -133,52 +212,52 @@
       if (!v) return;
       sendResult(v);
     });
-    document.getElementById('manualInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') document.getElementById('manualBtn').click();
+    document.getElementById('manualInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('manualBtn').click();
+      }
     });
 
-    let stream = null;
-    let rafId = null;
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    const video = document.getElementById('video');
-    const statusEl = document.getElementById('status');
+    function startCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = 'Camera unavailable in this browser — use the text field below.';
+        video.style.display = 'none';
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+        .then(s => {
+          stream = s;
+          video.srcObject = stream;
+          video.play().catch(() => {});
+          statusEl.textContent = 'Point the camera at the label…';
 
-    function stopCamera() {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-      if (stream) stream.getTracks().forEach(t => t.stop());
-      stream = null;
-    }
-
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-      .then(s => {
-        stream = s;
-        video.srcObject = stream;
-        video.play();
-        statusEl.textContent = 'Point the camera at the label…';
-
-        function tick() {
-          if (!stream) return;
-          if (video.readyState === video.HAVE_ENOUGH_DATA) {
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const code = jsQR(imageData.data, imageData.width, imageData.height);
-            if (code && code.data) { sendResult(code.data); return; }
+          function tick() {
+            if (!stream) return;
+            if (video.readyState === video.HAVE_ENOUGH_DATA && typeof jsQR === 'function') {
+              canvas.width = video.videoWidth;
+              canvas.height = video.videoHeight;
+              ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+              const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              const code = jsQR(imageData.data, imageData.width, imageData.height);
+              if (code && code.data) {
+                sendResult(code.data);
+                return;
+              }
+            }
+            rafId = requestAnimationFrame(tick);
           }
           rafId = requestAnimationFrame(tick);
-        }
-        rafId = requestAnimationFrame(tick);
-      })
-      .catch(err => {
-        console.error('Camera init error:', err);
-        statusEl.textContent = 'Camera unavailable — use the text field below instead.';
-        video.style.display = 'none';
-      });
+        })
+        .catch(() => {
+          statusEl.textContent = 'Camera unavailable — use the text field below instead.';
+          video.style.display = 'none';
+        });
+    }
 
+    startCamera();
     window.addEventListener('beforeunload', stopCamera);
+    window.addEventListener('pagehide', stopCamera);
   </script>
 </body>
 </html>
